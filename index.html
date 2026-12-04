@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>هوای شهر من</title>
+  <!-- in conditions where an icon is not found,we use favicon.ico to prevent 404 error -->
+  <link rel="icon" href="data:,">
+  <!-- determining standard google fonts for using as they are mentioned in the project as only aloowable fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> 
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+ <header class="site-header">
+    <h1>هوای شهر من</h1>
+    <p>  پیش بینی آنلاین لحظه به لحظه آب و هوای شهرتان از امروز تا هفت روز آینده  </p>
+ </header>
+
+  <main class="container">
+    <!-- city_searching_form -->
+    <form id="search-form" class="search-form">
+      <input type="text" id="city-input" placeholder="برای جستجو،نام شهر دلخواهتان را بنویسید، مثلا اصفهان" autocomplete="off">
+      <button type="submit" id="search-button">جستجوی شهر</button>
+    </form>
+
+    <!-- message handling section(server-side waiting,online errors,... -->
+
+    <p id="message" class="message hidden" aria-live="polite"></p>
+
+    <!-- handling loaded cities when multiple options from different counties are available  -->
+    <section id="city-section" class="city-section hidden">
+	<h2>از میان شهرهای موجود،یک مورد را انتخاب کنید</h2>
+        <ul id="city-list" class="city-list"></ul>
+    </section>
+
+    <!-- current weather super card --> 
+
+       <section id="current-card" class="current-card hidden">
+            <div class="current-top">
+                <div>
+                  <h2 id="current-city"></h2>
+                  <p id="current-text" class="current-text"></p>
+                </div>
+       <span id="current-icon" class="current-icon"></span>
+            </div>
+
+      <p id="current-temp" class="current-temp"></p>
+
+      <ul class="details">
+        <li> دمای مورد احساس:<strong id="current-feels"></strong></li>
+        <li> رطوبت: <strong id="current-humidity"></strong></li>
+        <li> سرعت باد: <strong id="current-wind"></strong></li>
+      </ul>
+    </section>
+
+  <!-- weather forecast for upcoming 7 days -->
+
+  <section id="forecast-section" class="forecast-section hidden">
+      <h2>پیش‌بینی هوای هفت روز آینده</h2>
+      <div id="forecast-list" class="forecast-list"></div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+   ما کلیه داده ها را از سرویس  Open-Meteo دریافت می کنیم.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+  
