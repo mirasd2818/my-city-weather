@@ -1,0 +1,434 @@
+/*omission of browser default spaceships for creating easy layout */
+
+*{  
+  padding: 0;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* determining fonts,colors and background of entire page */
+
+body {
+  font-family: B Nazanin , sans-serif , Calibri;
+  background-color: #f2d958;
+  color: #00000;
+  line-height: 2.0;
+  min-height: 100vh;
+  flex-direction: column;
+  display: flex;
+}
+
+/* page header */
+
+.site-header {
+  background:linear-gradient(to top,#f2d958,#8ad4ba);
+  color: #ffffff;
+  text-align: center;
+  padding: 40px 16px 88px;
+}
+
+/* page title */ 
+.site-header h1 {
+  font-size: 3.7em;
+  font-weight: 600;
+}
+
+/* description under title */
+.site-header p {
+  font-size:1.7em;
+  margin-top: 4px;
+  opacity: 1.0;
+}
+
+/* we wonna set the search bar on header, so we set the top margin to an aporportaite negative value */
+.container {
+  width: 100%;
+  max-width: 900px;
+  margin: -60px auto 0;
+  padding: 0 15px 35px;
+  flex: 1;
+}
+
+/* search bar,text field and search button all together */
+
+.search-form {
+  display: flex;
+  gap: 8px;
+  padding:5px;
+  background: #e6e3d9;
+  border-radius: 13px;
+  box-shadow: 5px 15px 15px rgb(174, 54 ,78);
+}
+
+/* city name text field */
+
+.search-form input {
+  min-width: 0;
+  padding: 5px 5px;
+  font-family:B Nazanin , sans-serif;
+  font-size:1.1em;
+  border: 1px solid rgb(32, 195 , 93);
+  border-radius: 5px;
+  flex: 1;
+  outline:none;
+}
+
+/* input text-field while typing */
+.search-form input:focus {
+  font-size:1.3em;
+  box-shadow: 0 0 0 2px rgb(195,115,175); 
+}
+
+/* search button */
+.search-form button {
+  font-size: 1.1em;
+  font-family:B Nazanin , sans-serif;
+  font-weight: 800;
+  padding: 10px 10px;
+  border: none;
+  border-radius: 10px;
+  background: rgb(155,182,61);
+  color: #00000;
+  cursor: pointer;
+}
+
+/* search button when cursor is on it */
+
+.search-form button:hover {
+  color:#ffffff;
+  font-size:1.3em;
+  background: rgb(255,125,25);
+}
+
+/* "unactive button in wait-time for erver response */
+.search-form button:disabled {
+  background: #9aa9c4;
+  cursor: wait;
+}
+
+/* message box */
+.message {	
+  font-size:1.8em;
+  text-align:center;
+  margin-top: 42px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--info-bg);
+  color: var(--info-text);
+}
+
+/* error message */
+.message.error {
+  color:rgb(234, 24, 56);
+  font-size:1.3em;
+  background:rgba(234, 24, 56 , 0.45);
+}
+
+/* title on cities list */
+
+.city-section h2 {
+  text-align:center;
+  font-size: 1.25em;
+  margin: 20px 10px 10px;
+}
+
+/* list of cities shown as following options */
+
+.city-list {
+  list-style-type: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+/* each city as a button:first line -->name,second line --> county and country */
+
+.city-option {
+  align-items:center;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  font: inherit;
+  color: #000000;
+  padding: 10px 15px;
+  background: rgb(73,173,193);
+  border: 2px solid #000000;
+  border-radius : 8px;
+  cursor: pointer;
+}
+
+/* cursor pointing to a specific city from multple options */
+
+.city-option:hover {
+  background: #8ad4ba;
+  font-size:1.25em;
+  border-color: #e5110e;
+  color:#fffff;
+}
+
+/* current weather card (for day) */
+.current-card {
+  text-align:center;
+  margin-top: 20px;
+  padding: 20px 20px;
+  border-radius: 20px;
+  color: #538c62;
+  background:radial-gradient(#b8e1eb 25% , rgb(155,185,170) 75%);
+  box-shadow: 0 10px 10px rgb(2 , 3 , 5);
+}
+
+/ *cuurent weather card(for night,activated for night and deactivated for day) */
+
+.current-card.night {
+  color: rgb(195,175,185);
+  background-color:rgb(25,15,25);
+}
+
+/* city name and weather icon above the weather-card */
+.current-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 9px;
+}
+
+/* names of city , country , county*/
+
+.current-top h2 {
+  font-size: 1.35em;
+}
+
+/* weather description */
+
+.current-text {
+  font-size: 1.25em;
+}
+
+/* weather-icon */
+.current-icon {
+  font-size: 3.4em;
+  line-height: 1;
+}
+
+/* current tempruature */
+.current-temp {
+  font-size: 3em;
+  font-weight: 1000;
+  line-height: 1.2em;
+  margin: 10px 0 15px;
+}
+
+/* subboxes shown below the weather card(feeling temp,humidity and wind) */
+.details {
+  list-style:none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size:1.4em;
+}
+
+/* descriptions in each of subboxes */
+
+.details li {
+  flex: 1;
+  color:black;
+  ffont-weight:1000;
+  min-width: 130px;
+  display: flex;
+  flex-direction: column;
+  padding: 15px 15px;
+  border-radius: 5%;
+  font-size: 0.9em;
+  background-color:rgb(100,180,180); 
+}
+
+/* setting background in night mode */
+.current-card.night {
+  background-color: rgba(255, 225, 255, 0.12);
+}
+
+/* forecast title */
+
+.forecast-section h2 {
+  font-size: 1.2em;
+  text-align:center;
+  margin: 30px 0 10px;
+}
+
+/* properties related to seven forecast cards along the week aligning */
+
+.forecast-list {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+ 
+/* little forecast cards */
+.day-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 14px 6px;
+  text-align: center;
+  background-color:inherit;
+  border: 1px solid black;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+
+/* today's forecast shadow */
+.day-card.today {
+  background:linear-gradient(to bottom, green, #f2d958);
+  border-color: green;
+  border-width:2.5px;
+}
+
+/* day-name */
+.day-name {
+  font-weight: 1000;
+}
+
+/* icon of total weather status in each small card */ 
+.day-icon {
+  font-size: 2em;
+  line-height: 1.5;
+  background-color:rgb(100, 180, 180);
+  border-radius:6.5px;
+}
+
+/* little desription about weather status in each small card */
+.day-text {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+
+/* max and min temp in each small card */
+.day-temps {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* showing max temp with strong font weight */ 
+.day-max {
+  font-weight: 700;
+}
+
+/* showing min temp with lighter font weight */
+.day-min{
+  color:#b5bac4;
+}
+
+/* raining-possibility */
+.day-rain {
+  font-size: 0.85rem;
+  color: var(--primary);
+}
+
+/* footer description(all said about Open-Meteo) */
+.site-footer {
+  text-align: center;
+  padding: 16px;
+  font-size: 1.1em;
+  color: black;
+}
+
+/* setting display of hidden items */
+.hidden {
+  display: none;
+}
+
+/* setting layout for narrow screens(like mobile phones screen width < 600px) */
+@media (max-width: 599px) {
+  
+
+/* header spacings */   
+.site-header {
+    padding: 28px 16px 80px;
+}
+
+/* apporporiate title sizing */
+.site-header h1 {
+   font-size: 1.7rem;
+}  
+
+/* search button */
+.search-form button {
+   padding: 10px 18px;
+}
+
+/* optimizing inner padding in main weather card */
+.current-card {
+  padding: 20px;
+}
+
+/* temp number sizing */
+.current-temp {
+  font-size: 3.4rem;
+}
+
+/* weather icons */
+.current-icon {
+    font-size: 3.2rem;
+}
+
+/* realigning the boxes of main card */
+.details li {
+    flex-basis: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* realigning the next 7 days forecast list scrollable from top to buttom */
+.forecast-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+}
+
+/* reseting each forecast card to a horizontal row */
+.day-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 2.4rem 4.2rem 3.8rem;
+    grid-template-areas:
+    "name icon temps rain"
+    "text icon temps rain";
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 0;
+    padding: 8px 14px;
+    text-align: start;
+}
+
+/* name of the day */
+.day-name {
+   grid-area: name;
+}
+
+/* smaller icons */
+.day-icon {
+   font-size: 1.6em;
+   grid-area: icon;
+}
+
+/* total weather status description under the day-name */
+.day-text {
+   grid-area: text;
+}
+
+/* reseting temperature spacings */
+ .day-temps {
+    margin-top: 0;
+    grid-area: temps;
+ }
+
+/* rain-possibility */
+  .day-rain {
+    grid-area: rain;
+  }
+
+}
